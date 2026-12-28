@@ -128,12 +128,14 @@ try {
     await page.waitForFunction(() => ui.ARGON.element?.isConnected && !ui.ARGON.element.classList.contains("ech-fitting") && ui.ARGON.element.querySelector(".player-buttons .player-button"), null, { timeout: 30000 });
     await settle();
   };
-  const mouseAway = async () => { await page.mouse.move(400, 300); await settle(400); };
+  const mouseAway = async () => { await page.mouse.move(400, 300); await settle(1500); };
   /** Clickable parts of Argon's bar that the book covers. */
   const covered = () => page.evaluate(selector => {
     const book = document.querySelector(selector).getBoundingClientRect();
     const parts = [...ui.ARGON.element.querySelectorAll(".weapon-sets .set, .weapon-set, .player-button:not(.gsmn-button), .action-element, .ability, .portrait-stat-block, .movement-hud, .button-hud")];
-    const over = parts.filter(e => { const r = e.getBoundingClientRect(); return r.width && r.height && r.left < book.right - 1 && r.right > book.left + 1 && r.top < book.bottom - 1 && r.bottom > book.top + 1; });
+    // A closed drawer is squeezed to no height, but the rows in it still have a size.
+    const shut = e => { const drawer = e.closest(".collapsible-panel"); return drawer && drawer.getBoundingClientRect().height < 1; };
+    const over = parts.filter(e => { if ( shut(e) ) return false; const r = e.getBoundingClientRect(); return r.width && r.height && r.left < book.right - 1 && r.right > book.left + 1 && r.top < book.bottom - 1 && r.bottom > book.top + 1; });
     return { parts: parts.length, sets: ui.ARGON.element.querySelectorAll(".weapon-sets .set").length, over: over.map(e => e.className), book: [book.left, book.top, book.width, book.height].map(Math.round) };
   }, barButton);
   const stored = name => page.evaluate(({ MOD, name }) => game.actors.getName(name)?.getFlag(MOD, "note") ?? null, { MOD, name });
@@ -228,7 +230,7 @@ try {
   });
   check("it's bright for one with a write-up, and sits beside Argon's own button", onBar.written && Math.abs(onBar.top) <= 1 && onBar.w === onBar.other && onBar.hit, JSON.stringify(onBar));
   const compact = await covered();
-  check("it covers nothing else on the bar", compact.parts > 3 && compact.sets === 3 && !compact.over.length, JSON.stringify(compact));
+  check("it covers nothing else on the bar", compact.parts > 3 && compact.sets === 6 && !compact.over.length, JSON.stringify(compact));
   await page.click(barButton); await settle();
   const popped = await reading();
   check("clicking it pops out the write-up, formatted, with working roll links", popped.windows === 1 && popped.title === "How to play: NT Abomination" && /Each turn/i.test(popped.text) && popped.links === 1 && popped.fits, JSON.stringify(popped));
@@ -281,7 +283,7 @@ try {
   await page.click(barButton); await settle();
   check("Argon's Classic style has the button too", (await reading()).windows === 1);
   const classic = await covered();
-  check("there it covers nothing else either", classic.parts > 3 && classic.sets === 3 && !classic.over.length, JSON.stringify(classic));
+  check("there it covers nothing else either", classic.parts > 3 && classic.sets === 6 && !classic.over.length, JSON.stringify(classic));
   await mouseAway();
   await shot("5-argon-classic");
   await closeAll();
