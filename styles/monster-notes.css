@@ -1,0 +1,16 @@
+/* The book: dim until something is written. */
+.gsmn-button:not(.gsmn-written) { opacity: 0.45; }
+.gsmn-button:not(.gsmn-written):hover { opacity: 1; }
+
+/* The write-up is for a glance mid-game: text that fills the window, with short, clear headings. */
+.gsmn-window prose-mirror { height: 100%; }
+.gsmn-window .editor-content { font-size: var(--font-size-15, 0.9375rem); line-height: 1.45; }
+.gsmn-window .editor-content > :first-child { margin-top: 0; }
+.gsmn-window :is(h1, h2, h3, h4) { font-size: 1.15em; font-weight: bold; margin: 0.9em 0 0.25em; border-bottom: 1px solid currentcolor; }
+.gsmn-window :is(p, ul, ol) { margin: 0.35em 0; }
+.gsmn-window .gsmn-empty { opacity: 0.7; font-style: italic; }
+
+/* Foundry only shows the pencil under the pointer. Keep it there, so there's no hunting for it. */
+.gsmn-window prose-mirror.inactive > button.toggle:enabled { display: block; opacity: 0.6; }
+.gsmn-window prose-mirror.inactive > button.toggle:enabled:hover { opacity: 1; }
+.gsmn-window prose-mirror.inactive .editor-content { padding-right: 2.5rem; }
