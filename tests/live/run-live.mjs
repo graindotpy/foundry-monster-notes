@@ -157,11 +157,13 @@ try {
     const player = await User.implementation.create({ name: "NT Player", role: CONST.USER_ROLES.PLAYER });
     const attack = { type: "weapon", img: "icons/svg/sword.svg", system: { equipped: true, activities: { ntattack00000000: { _id: "ntattack00000000", type: "attack", activation: { type: "action" } } } } };
     const prototypeToken = { actorLink: false };
-    const [abom, ghoul] = await Actor.implementation.createDocuments([
+    await Actor.implementation.createDocuments([
       { name: "NT Abomination", type: "npc", img: "icons/svg/mystery-man.svg", items: [{ name: "Cleaver", ...attack }], prototypeToken, ownership: { [player.id]: 3 } },
       { name: "NT Ghoul", type: "npc", img: "icons/svg/mystery-man.svg", items: [{ name: "Claw", ...attack }], prototypeToken },
       { name: "NT Hero", type: "character", img: "icons/svg/mystery-man.svg", ownership: { [player.id]: 3 } }
     ]);
+    // Foundry doesn't return the new actors in the order they were given.
+    const abom = game.actors.getName("NT Abomination"), ghoul = game.actors.getName("NT Ghoul");
     const scene = await Scene.implementation.create({ name: "NT Scene", width: 2000, height: 1400, grid: { size: 100 }, tokenVision: false });
     const tokens = [];
     for ( const [actor, x, name] of [[abom, 600, "NT Abomination 1"], [abom, 800, "NT Abomination 2"], [ghoul, 1000, "NT Ghoul 1"]] ) tokens.push((await actor.getTokenDocument({ x, y: 600, name })).toObject());
