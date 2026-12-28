@@ -19,10 +19,10 @@ Write the notes while you prepare. During the fight, open them when a monster's 
 
 ### Reading a write-up
 
-- **On Argon's bar:** with the monster selected, click the small open book above its portrait. This needs Argon - Combat HUD.
+- **On Argon's bar:** with the monster selected, click the small open book above its portrait. This needs Argon - Combat HUD. In Argon's Classic style the book is just above and to the right of the portrait, under the arrow.
 - **On the character sheet:** click the same book in the title bar at the top of the sheet.
 
-The book is bright when there is something to read, and dim when nothing has been written yet.
+The book is bright (gold on Argon's bar) when there is something to read, and dim when nothing has been written yet.
 
 The write-up opens in a window of its own, which you can move, resize and leave open while you play. The next one opens where you closed the last. To put it on a second monitor, open the window's ⋮ menu and choose **Detach Window**.
 
